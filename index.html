@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Цитата дня — ТН</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    try {
+      const t = localStorage.getItem('tn-quote:theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
+  <style>
+    @font-face {
+      font-family: 'TN Atyp Display';
+      src: url('./fonts/AtypDisplay-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'TN Atyp Display Semi';
+      src: url('./fonts/AtypDisplay-Semibold.ttf') format('truetype');
+      font-weight: 600;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'TN Atyp Text';
+      src: url('./fonts/AtypText-Medium.ttf') format('truetype');
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'TN TT Commons';
+      src: url('./fonts/TTCommons-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    /* Кремний 4.1.1 tokens */
+    :root {
+      color-scheme: dark;
+      --bg-canvas: #0d1117;
+      --bg-card: #161b22;
+      --bg-field: #1c222b;
+      --bg-elevated: #21262d;
+      --bg-topbar: rgba(22, 27, 34, 0.88);
+      --bg-hover: rgba(255, 255, 255, 0.06);
+
+      --text-primary: #e6edf3;
+      --text-secondary: #9aa4b2;
+      --text-muted: #8b949e;
+
+      --border-default: #2f363f;
+      --border-strong: #434b55;
+      --border-subtle: #21262d;
+      --border-topbar: rgba(255, 255, 255, 0.12);
+      --border-control: #5a6470;
+      --border-control-hover: #7d8694;
+      --border-focus: #58a6ff;
+      --control-track: #454d56;
+
+      --accent: #388bfd;
+      --accent-solid: #0969da;
+      --accent-solid-hover: #075bbd;
+      --accent-solid-active: #054da3;
+      --accent-subtle: rgba(56, 139, 253, 0.16);
+      --success: #3fb950;
+      --danger: #f85149;
+
+      --r-xs: 0.25rem;
+      --r-sm: 0.5rem;
+      --r-md: 0.75rem;
+      --r-lg: 1rem;
+      --r-xl: 1.25rem;
+      --r-2xl: 1.5rem;
+      --r-full: 9999px;
+
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.25);
+      --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.45);
+      --shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.55);
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --t-fast: 140ms var(--ease-out);
+      --t-base: 200ms var(--ease-out);
+      --t-smooth: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+      --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--border-focus);
+
+      --font-sans: 'Wix Madefor Display', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --checker-a: #12171e;
+      --checker-b: #19202a;
+      accent-color: var(--accent);
+      scrollbar-color: var(--border-strong) transparent;
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg-canvas: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-field: #f1f5f9;
+      --bg-elevated: #ffffff;
+      --bg-topbar: rgba(255, 255, 255, 0.85);
+      --bg-hover: rgba(0, 0, 0, 0.04);
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --border-default: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --border-subtle: #f1f5f9;
+      --border-topbar: rgba(0, 0, 0, 0.08);
+      --border-control: #cbd5e1;
+      --border-control-hover: #94a3b8;
+      --border-focus: #0969da;
+      --control-track: #c4ccd6;
+
+      --accent: #0969da;
+      --accent-solid: #0969da;
+      --accent-solid-hover: #0860ca;
+      --accent-solid-active: #0757b9;
+      --accent-subtle: rgba(9, 105, 218, 0.10);
+      --success: #16a34a;
+      --danger: #dc2626;
+
+      --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 10px 24px rgba(15, 23, 42, 0.10);
+      --shadow-xl: 0 16px 32px rgba(15, 23, 42, 0.12);
+
+      --checker-a: #e8eef5;
+      --checker-b: #f4f7fb;
+      accent-color: var(--accent);
+      scrollbar-color: var(--border-strong) transparent;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font: 400 14px/1.5 var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* TopBar */
+    .topbar {
+      position: fixed;
+      inset: 12px 16px auto;
+      z-index: 1000;
+      height: 60px;
+      padding: 0 16px 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-topbar);
+      border: 1px solid var(--border-topbar);
+      border-radius: var(--r-2xl);
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      transition: background-color var(--t-smooth), border-color var(--t-smooth), box-shadow var(--t-smooth);
+    }
+
+    .topbar::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .tn-logo {
+      display: block;
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border: 0;
+      border-radius: var(--r-md);
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      outline: none;
+      transition: background-color var(--t-fast), color var(--t-fast), transform 100ms var(--ease-out);
+    }
+
+    .icon-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .icon-btn:active { transform: scale(0.95); }
+    .icon-btn:focus-visible { box-shadow: var(--focus-ring); }
+
+    /* Workspace */
+    .workspace {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 92px 20px 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.42fr) minmax(350px, 420px);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .preview-col,
+    .controls-col {
+      min-width: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .preview-col { position: sticky; top: 88px; }
+
+    /* Card */
+    .card {
+      min-width: 0;
+      width: 100%;
+      padding: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-stage { padding: 0; overflow: hidden; }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-title { margin: 0; font-size: 15px; font-weight: 600; }
+
+    /* Canvas stage */
+    .stage-wrap {
+      padding: 18px;
+      background-color: var(--checker-a);
+      background-image:
+        linear-gradient(45deg, var(--checker-b) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--checker-b) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--checker-b) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--checker-b) 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+
+    #previewCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--r-sm);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .export-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 16px;
+      font: 500 14px var(--font-sans);
+      border: 1px solid transparent;
+      border-radius: var(--r-md);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      outline: none;
+      transition: background-color var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast), transform 100ms var(--ease-out);
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:focus-visible { box-shadow: var(--focus-ring); }
+    .btn-sm { height: 32px; padding: 0 10px; font-size: 13px; }
+
+    .btn-primary {
+      background: var(--accent-solid);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-primary:hover { background: var(--accent-solid-hover); }
+    .btn-primary:active { background: var(--accent-solid-active); }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-control);
+    }
+    .btn-secondary:hover {
+      background: color-mix(in srgb, var(--bg-elevated) 90%, var(--text-primary) 10%);
+      border-color: var(--border-control-hover);
+    }
+
+    .btn-ghost { background: transparent; color: var(--text-secondary); }
+    .btn-ghost:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+    /* Form controls */
+    .fields { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .field-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .label { font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+    .val { font: 400 12px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-muted); }
+
+    .input,
+    .textarea,
+    .select {
+      width: 100%;
+      padding: 8px 12px;
+      font: 400 14px/1.45 var(--font-sans);
+      color: var(--text-primary);
+      background: var(--bg-field);
+      border: 1px solid var(--border-control);
+      border-radius: var(--r-md);
+      outline: none;
+      transition: border-color var(--t-fast), box-shadow var(--t-fast);
+    }
+
+    .input, .select { height: 40px; }
+    .select-sm { height: 36px; width: auto; padding: 0 10px; font-size: 13px; }
+
+    .textarea {
+      min-height: 112px;
+      max-height: 340px;
+      resize: none;
+      overflow-y: auto;
+      field-sizing: content;
+    }
+
+    .input::placeholder, .textarea::placeholder { color: var(--text-muted); }
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 1px var(--border-focus);
+    }
+
+    input[type="range"] { width: 100%; cursor: pointer; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .divider { height: 1px; background: var(--border-subtle); margin: 2px 0; }
+
+    /* Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+    }
+
+    .switch-label { font-size: 13px; font-weight: 500; cursor: pointer; }
+
+    .switch {
+      all: unset;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 38px;
+      height: 22px;
+      flex-shrink: 0;
+      box-sizing: border-box;
+      border-radius: var(--r-full);
+      background: var(--control-track);
+      border: 1px solid var(--border-control);
+      cursor: pointer;
+      transition: background-color var(--t-base), border-color var(--t-base), box-shadow var(--t-fast);
+    }
+
+    .switch:focus-visible { box-shadow: var(--focus-ring); }
+    .switch[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
+
+    .switch-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: var(--r-full);
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+      transform: translateX(2px);
+      opacity: 0.85;
+      transition: transform var(--t-base) var(--ease-spring), opacity var(--t-fast);
+    }
+
+    .switch[aria-checked="true"] .switch-thumb { transform: translateX(18px); opacity: 1; }
+
+    /* Dropzone */
+    .dropzone {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: var(--bg-field);
+      border: 1px dashed var(--border-control);
+      border-radius: var(--r-md);
+      cursor: pointer;
+      transition: border-color var(--t-fast), background-color var(--t-fast);
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-subtle);
+    }
+
+    .dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .dz-thumb {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: var(--r-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 20px;
+      object-fit: cover;
+    }
+
+    .dz-thumb-img { border: 0; }
+    .dz-text { min-width: 0; flex: 1; }
+    .dz-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dz-sub { font-size: 12px; color: var(--text-muted); }
+
+    .hint-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 12px;
+      padding: 0 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    kbd {
+      padding: 1px 6px;
+      font: 400 11px var(--font-mono);
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--r-xs);
+    }
+
+    /* Toast */
+    .toast-host {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      min-width: 240px;
+      max-width: 380px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--r-md);
+      background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-lg);
+      animation: toastIn 240ms var(--ease-out) both;
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+
+    .toast.success {
+      border-left-color: var(--success);
+      background: color-mix(in srgb, var(--bg-elevated) 88%, var(--success) 12%);
+    }
+
+    .toast.error {
+      border-left-color: var(--danger);
+      background: color-mix(in srgb, var(--bg-elevated) 88%, var(--danger) 12%);
+    }
+
+    .toast.leaving { opacity: 0; transform: translateY(12px); }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1024px) {
+      .workspace { grid-template-columns: minmax(0, 1fr); padding: 84px 12px 24px; gap: 14px; }
+      .preview-col { position: static; }
+    }
+
+    @media (max-width: 768px) {
+      .topbar { inset: 8px 8px auto; height: 54px; padding: 0 12px 0 14px; border-radius: var(--r-xl); }
+      .toast-host { left: 12px; right: 12px; bottom: 16px; }
+      .toast { min-width: 0; max-width: 100%; }
+    }
+
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      .export-bar { padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="tn-logo" viewBox="0 0 768 768" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ТН">
+        <rect x="15" y="15" width="738" height="738" rx="81" stroke="currentColor" stroke-width="30"/>
+        <path d="M383.928 528.21H464.094V421.322H570.982V528.21H677.871L677.985 554.933H544.26V448.044H490.815V554.933H357.205V341.156H303.762V554.933H170.151V341.156H89.9854V314.434H196.873V528.21H277.039V314.434H383.928V528.21ZM490.815 314.434H544.034L543.371 235.348L543.146 208.401H676.496L676.61 235.009L677.526 448.044H650.804L649.889 235.123H570.093L570.982 341.156H464.094V234.268H405.304V234.267H325.138V234.268H89.9854V207.545H490.815V314.434Z" fill="currentColor"/>
+      </svg>
+      <span class="brand-title">Цитата дня</span>
+    </div>
+
+    <button type="button" id="themeBtn" class="icon-btn" aria-label="Переключить тему" title="Переключить тему">
+      <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <svg id="iconSun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </header>
+
+  <main class="workspace">
+    <section class="preview-col" aria-label="Предпросмотр">
+      <div class="card card-stage">
+        <div class="stage-wrap">
+          <canvas id="previewCanvas" width="1920" height="1080"></canvas>
+        </div>
+
+        <div class="export-bar">
+          <div class="export-group">
+            <select id="exportFormat" class="select select-sm" aria-label="Формат экспорта">
+              <option value="full-bg" selected>1920×1080 (с фоном)</option>
+              <option value="full-alpha">1920×1080 (прозр. фон)</option>
+              <option value="card">Только карточка</option>
+            </select>
+            <select id="exportScale" class="select select-sm" aria-label="Масштаб PNG">
+              <option value="1">1×</option>
+              <option value="2">2×</option>
+            </select>
+          </div>
+          <div class="export-group">
+            <button type="button" id="copyBtn" class="btn btn-secondary">Копировать</button>
+            <button type="button" id="downloadBtn" class="btn btn-primary">Скачать PNG</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hint-row">
+        <span><kbd>Ctrl</kbd>+<kbd>V</kbd> вставить фото</span>
+        <span><kbd>Ctrl</kbd>+<kbd>S</kbd> скачать PNG</span>
+      </div>
+    </section>
+
+    <aside class="controls-col" aria-label="Настройки">
+      <div class="card">
+        <div class="fields">
+          <div class="field">
+            <div class="field-row">
+              <label class="label" for="quoteInput">Текст цитаты</label>
+              <span class="val" id="quoteCount">0 / 512</span>
+            </div>
+            <textarea id="quoteInput" class="textarea" maxlength="512" placeholder="Введите текст цитаты...">Мне вот интересно однако
+А какой вред можно принести накручивая ботов?
+По сути никакого же
+Это наоборот добавляет больше функций в тгк</textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label class="label" for="authorInput">Автор</label>
+              <input type="text" id="authorInput" class="input" value="Валерий Хеадов" placeholder="Имя или ник" />
+            </div>
+            <div class="field">
+              <label class="label" for="rubricInput">Рубрика</label>
+              <input type="text" id="rubricInput" class="input" value="Цитата дня" placeholder="Цитата дня" />
+            </div>
+          </div>
+
+          <div class="field hidden" id="subtitleWrap">
+            <label class="label" for="subtitleInput">Подпись под автором</label>
+            <input type="text" id="subtitleInput" class="input" value="в своём телеграм-канале" placeholder="Источник" />
+          </div>
+
+          <div class="divider"></div>
+
+          <div>
+            <div class="switch-row">
+              <label class="switch-label" for="showRubric">Плашка «Цитата дня»</label>
+              <button type="button" role="switch" id="showRubric" class="switch" aria-checked="true"><span class="switch-thumb"></span></button>
+            </div>
+            <div class="switch-row">
+              <label class="switch-label" for="showBug">Логотип ТН</label>
+              <button type="button" role="switch" id="showBug" class="switch" aria-checked="true"><span class="switch-thumb"></span></button>
+            </div>
+            <div class="switch-row">
+              <label class="switch-label" for="showSubtitle">Подпись под автором</label>
+              <button type="button" role="switch" id="showSubtitle" class="switch" aria-checked="false"><span class="switch-thumb"></span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Фото</h2>
+          <button type="button" id="clearPhotoBtn" class="btn btn-ghost btn-sm hidden">Убрать</button>
+        </div>
+
+        <div class="fields">
+          <label class="dropzone" id="photoDrop">
+            <input type="file" id="photoInput" accept="image/*" />
+            <div class="dz-thumb" id="photoPlus">+</div>
+            <img class="dz-thumb dz-thumb-img hidden" id="photoThumb" alt="" />
+            <div class="dz-text">
+              <div class="dz-title" id="photoName">Добавить фото</div>
+              <div class="dz-sub">Без фото текст займёт всю ширину</div>
+            </div>
+          </label>
+
+          <div id="photoAdjust" class="fields hidden">
+            <div class="grid-2">
+              <div class="field">
+                <div class="field-row">
+                  <label class="label" for="photoX">Фокус X</label>
+                  <span class="val" id="photoXVal">50%</span>
+                </div>
+                <input type="range" id="photoX" min="0" max="100" value="50" />
+              </div>
+              <div class="field">
+                <div class="field-row">
+                  <label class="label" for="photoY">Фокус Y</label>
+                  <span class="val" id="photoYVal">35%</span>
+                </div>
+                <input type="range" id="photoY" min="0" max="100" value="35" />
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label class="label" for="photoZoom">Масштаб</label>
+                <span class="val" id="photoZoomVal">100%</span>
+              </div>
+              <input type="range" id="photoZoom" min="100" max="250" value="100" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <script src="./default-bg.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const MAX_QUOTE_LEN = 512;
+      const FULL = { w: 1920, h: 1080 };
+      const CARD = { x: 97, y: 176, w: 1726, h: 715, r: 47 };
+      const PHOTO = { x: 51, y: 58, w: 451, h: 600, r: 32 };
+      const GLASS = { blur: 38, darken: 0.12, stroke: 0.78 };
+      const FONT = {
+        quote: '"TN TT Commons", "Wix Madefor Display", sans-serif',
+        author: '"TN Atyp Display", "Wix Madefor Display", sans-serif',
+        rubric: '"TN Atyp Display Semi", "TN Atyp Display", "Wix Madefor Display", sans-serif',
+        sub: '"TN Atyp Text", "Wix Madefor Display", sans-serif'
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      const previewCanvas = $('previewCanvas');
+      const previewCtx = previewCanvas.getContext('2d', { alpha: true });
+
+      const createCanvas = (w, h) => {
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        return [c, c.getContext('2d', { alpha: true })];
+      };
+
+      const [fullBgCanvas, fullBgCtx] = createCanvas(FULL.w, FULL.h);
+      const [glassCanvas, glassCtx] = createCanvas(CARD.w, CARD.h);
+
+      let fullBgDirty = true;
+      let glassDirty = true;
+      let defaultBgImg = null;
+      let screenbugImg = null;
+      let rafId = 0;
+
+      const state = {
+        quote: $('quoteInput').value,
+        author: $('authorInput').value,
+        rubric: $('rubricInput').value,
+        subtitle: $('subtitleInput').value,
+        showRubric: true,
+        showBug: true,
+        showSubtitle: false,
+        photoImg: null,
+        photoX: 50,
+        photoY: 35,
+        photoZoom: 100,
+        exportFormat: 'full-bg',
+        exportScale: 1
+      };
+
+      function toast(msg, type = 'info') {
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        el.textContent = msg;
+        $('toastHost').appendChild(el);
+        setTimeout(() => {
+          el.classList.add('leaving');
+          setTimeout(() => el.remove(), 220);
+        }, 2300);
+      }
+
+      function roundedRectPath(ctx, x, y, w, h, r) {
+        const rr = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
+      }
+
+      function drawCover(ctx, img, dx, dy, dw, dh, fx = 0.5, fy = 0.5, zoom = 1) {
+        const iw = img.naturalWidth || img.width;
+        const ih = img.naturalHeight || img.height;
+        if (!iw || !ih) return;
+        const targetRatio = dw / dh;
+        const imgRatio = iw / ih;
+        const sw = imgRatio > targetRatio ? (ih / zoom) * targetRatio : iw / zoom;
+        const sh = imgRatio > targetRatio ? ih / zoom : (iw / zoom) / targetRatio;
+        const sx = Math.max(0, Math.min(iw - sw, (iw - sw) * fx));
+        const sy = Math.max(0, Math.min(ih - sh, (ih - sh) * fy));
+        ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+      }
+
+      function ensureFullBg() {
+        if (!fullBgDirty) return;
+        fullBgCtx.clearRect(0, 0, FULL.w, FULL.h);
+        if (defaultBgImg) {
+          drawCover(fullBgCtx, defaultBgImg, 0, 0, FULL.w, FULL.h);
+        } else {
+          const g = fullBgCtx.createLinearGradient(0, 0, FULL.w, FULL.h);
+          g.addColorStop(0, '#5a7fa6');
+          g.addColorStop(0.5, '#2f4e8e');
+          g.addColorStop(1, '#243a7a');
+          fullBgCtx.fillStyle = g;
+          fullBgCtx.fillRect(0, 0, FULL.w, FULL.h);
+        }
+        fullBgDirty = false;
+      }
+
+      function ensureGlassBackdrop() {
+        if (!glassDirty) return;
+        ensureFullBg();
+
+        const ctx = glassCtx;
+        const pad = GLASS.blur * 2;
+        ctx.clearRect(0, 0, CARD.w, CARD.h);
+
+        ctx.save();
+        roundedRectPath(ctx, 0, 0, CARD.w, CARD.h, CARD.r);
+        ctx.clip();
+
+        ctx.save();
+        ctx.filter = `blur(${GLASS.blur}px)`;
+        ctx.drawImage(
+          fullBgCanvas,
+          Math.max(0, CARD.x - pad),
+          Math.max(0, CARD.y - pad),
+          Math.min(FULL.w, CARD.w + pad * 2),
+          Math.min(FULL.h, CARD.h + pad * 2),
+          -pad,
+          -pad,
+          CARD.w + pad * 2,
+          CARD.h + pad * 2
+        );
+        ctx.restore();
+
+        ctx.fillStyle = `rgba(18, 26, 38, ${GLASS.darken})`;
+        ctx.fillRect(0, 0, CARD.w, CARD.h);
+
+        ctx.save();
+        roundedRectPath(ctx, 2, 2, CARD.w - 4, CARD.h - 4, CARD.r - 1);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(GLASS.stroke * 0.25).toFixed(3)})`;
+        ctx.lineWidth = 10;
+        ctx.filter = 'blur(8px)';
+        ctx.stroke();
+        ctx.restore();
+        ctx.restore();
+
+        ctx.save();
+        roundedRectPath(ctx, 1, 1, CARD.w - 2, CARD.h - 2, CARD.r);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(GLASS.stroke * 0.85).toFixed(3)})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+
+        glassDirty = false;
+      }
+
+      function wrapText(ctx, text, maxW) {
+        const lines = [];
+        for (const para of String(text || '').replace(/\r\n/g, '\n').split('\n')) {
+          if (!para.trim()) {
+            lines.push('');
+            continue;
+          }
+          let cur = '';
+          for (const word of para.split(/\s+/)) {
+            const candidate = cur ? `${cur} ${word}` : word;
+            if (ctx.measureText(candidate).width <= maxW) {
+              cur = candidate;
+              continue;
+            }
+            if (cur) lines.push(cur);
+            if (ctx.measureText(word).width <= maxW) {
+              cur = word;
+            } else {
+              // Break overly long unbroken tokens safely
+              let chunk = '';
+              for (const ch of word) {
+                if (ctx.measureText(chunk + ch).width > maxW && chunk) {
+                  lines.push(chunk);
+                  chunk = ch;
+                } else {
+                  chunk += ch;
+                }
+              }
+              cur = chunk;
+            }
+          }
+          if (cur) lines.push(cur);
+        }
+        return lines;
+      }
+
+      function drawDivider(ctx, x, y, w) {
+        const g = ctx.createLinearGradient(x, y, x + w, y);
+        g.addColorStop(0, 'rgba(255,255,255,0)');
+        g.addColorStop(0.08, 'rgba(255,255,255,0.88)');
+        g.addColorStop(0.88, 'rgba(255,255,255,0.88)');
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(x, y, w, 3);
+      }
+
+      function drawCard(ctx, ox, oy) {
+        ensureGlassBackdrop();
+        ctx.drawImage(glassCanvas, ox, oy);
+
+        const hasPhoto = Boolean(state.photoImg);
+        if (hasPhoto) {
+          ctx.save();
+          roundedRectPath(ctx, ox + PHOTO.x, oy + PHOTO.y, PHOTO.w, PHOTO.h, PHOTO.r);
+          ctx.clip();
+          drawCover(
+            ctx,
+            state.photoImg,
+            ox + PHOTO.x,
+            oy + PHOTO.y,
+            PHOTO.w,
+            PHOTO.h,
+            state.photoX / 100,
+            state.photoY / 100,
+            state.photoZoom / 100
+          );
+          ctx.restore();
+        }
+
+        const box = hasPhoto
+          ? {
+              tx: ox + 537, tyMin: oy + 56, tyMax: oy + (state.showSubtitle ? 512 : 526), maxW: 1120,
+              divX: ox + 548, divY: oy + 546, divW: 1110,
+              authorX: ox + 537, authorY: oy + (state.showSubtitle ? 560 : 568), subY: oy + 654
+            }
+          : {
+              tx: ox + 66, tyMin: oy + 52, tyMax: oy + (state.showSubtitle ? 478 : 514), maxW: 1594,
+              divX: ox + 30, divY: oy + (state.showSubtitle ? 498 : 538), divW: 1666,
+              authorX: ox + 66, authorY: oy + (state.showSubtitle ? 516 : 560), subY: oy + 622
+            };
+
+        const maxH = box.tyMax - box.tyMin;
+        let fit = { size: 24, lines: [], lineH: 30, paraGap: 12, totalH: 0 };
+
+        for (let s = 68; s >= 24; s -= 2) {
+          ctx.font = `400 ${s}px ${FONT.quote}`;
+          const lines = wrapText(ctx, state.quote, box.maxW);
+          const lineH = Math.round(s * 1.25);
+          const paraGap = Math.round(s * 0.52);
+          const totalH = lines.reduce((acc, ln) => acc + (ln === '' ? paraGap : lineH), 0);
+          if (totalH <= maxH || s === 24) {
+            fit = { size: s, lines, lineH, paraGap, totalH };
+            break;
+          }
+        }
+
+        ctx.font = `400 ${fit.size}px ${FONT.quote}`;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.98)';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+
+        let y = fit.totalH < maxH * 0.58
+          ? box.tyMin + (maxH - fit.totalH) / 2
+          : box.tyMin + Math.max(0, (maxH - fit.totalH) / 3);
+
+        for (const ln of fit.lines) {
+          if (ln === '') {
+            y += fit.paraGap;
+          } else {
+            ctx.fillText(ln, box.tx, y);
+            y += fit.lineH;
+          }
+        }
+
+        drawDivider(ctx, box.divX, box.divY, box.divW);
+
+        const authorSize = state.showSubtitle && hasPhoto ? 78 : 96;
+        ctx.font = `700 ${authorSize}px ${FONT.author}`;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(state.author || '', box.authorX, box.authorY, box.maxW);
+
+        if (state.showSubtitle && state.subtitle.trim()) {
+          ctx.font = `500 ${hasPhoto ? 34 : 36}px ${FONT.sub}`;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.80)';
+          ctx.fillText(state.subtitle, box.authorX + 2, box.subY, box.maxW);
+        }
+      }
+
+      function drawRubricBadge(ctx) {
+        const label = state.rubric.trim();
+        if (!state.showRubric || !label) return;
+        const bx = 96, by = 51, h = 92;
+
+        ctx.save();
+        ctx.fillStyle = '#97ccff';
+        roundedRectPath(ctx, bx, by, 100, h, 19);
+        ctx.fill();
+
+        ctx.font = `600 58px ${FONT.rubric}`;
+        const px = bx + 11;
+        const pw = Math.ceil(ctx.measureText(label).width + 52);
+
+        ctx.fillStyle = '#2e3e67';
+        roundedRectPath(ctx, px, by, pw, h, 19);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, px + 26, by + h / 2 + 2);
+        ctx.restore();
+      }
+
+      function renderScene(ctx, scale = 1) {
+        const isFull = state.exportFormat !== 'card';
+        const w = isFull ? FULL.w : CARD.w;
+        const h = isFull ? FULL.h : CARD.h;
+
+        ctx.save();
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        if (state.exportFormat === 'full-bg') {
+          ensureFullBg();
+          ctx.drawImage(fullBgCanvas, 0, 0);
+        }
+
+        drawCard(ctx, isFull ? CARD.x : 0, isFull ? CARD.y : 0);
+
+        if (isFull) {
+          drawRubricBadge(ctx);
+          if (state.showBug && screenbugImg) {
+            ctx.drawImage(screenbugImg, 0, 0, FULL.w, FULL.h);
+          }
+        }
+        ctx.restore();
+      }
+
+      function renderPreview() {
+        rafId = 0;
+        const isFull = state.exportFormat !== 'card';
+        const w = isFull ? FULL.w : CARD.w;
+        const h = isFull ? FULL.h : CARD.h;
+
+        if (previewCanvas.width !== w || previewCanvas.height !== h) {
+          previewCanvas.width = w;
+          previewCanvas.height = h;
+        }
+        renderScene(previewCtx, 1);
+      }
+
+      function scheduleRender(invalidateBg = false) {
+        if (invalidateBg) {
+          fullBgDirty = true;
+          glassDirty = true;
+        }
+        if (!rafId) rafId = requestAnimationFrame(renderPreview);
+      }
+
+      function exportBlob(cb) {
+        const isFull = state.exportFormat !== 'card';
+        const scale = state.exportScale;
+        const [out, ctx] = createCanvas(
+          (isFull ? FULL.w : CARD.w) * scale,
+          (isFull ? FULL.h : CARD.h) * scale
+        );
+        renderScene(ctx, scale);
+        out.toBlob((blob) => {
+          if (!blob) return toast('Не удалось сформировать PNG', 'error');
+          cb(blob);
+        }, 'image/png');
+      }
+
+      function downloadPng() {
+        exportBlob((blob) => {
+          const url = URL.createObjectURL(blob);
+          const slug = String(state.author || 'quote')
+            .toLowerCase()
+            .replace(/[^a-zа-яё0-9]+/gi, '-')
+            .replace(/^-+|-+$/g, '')
+            .slice(0, 40) || 'quote';
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `tn-quote-${slug}-${new Date().toISOString().slice(0, 10)}.png`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          toast('PNG сохранён', 'success');
+        });
+      }
+
+      function copyPng() {
+        if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
+          return toast('Копирование не поддерживается', 'error');
+        }
+        exportBlob(async (blob) => {
+          try {
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+            toast('Скопировано в буфер', 'success');
+          } catch {
+            toast('Не удалось скопировать PNG', 'error');
+          }
+        });
+      }
+
+      function setPhotoFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            state.photoImg = img;
+            $('photoName').textContent = file.name || 'Фото загружено';
+            $('photoThumb').src = reader.result;
+            $('photoThumb').classList.remove('hidden');
+            $('photoPlus').classList.add('hidden');
+            $('clearPhotoBtn').classList.remove('hidden');
+            $('photoAdjust').classList.remove('hidden');
+            scheduleRender();
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function clearPhoto() {
+        state.photoImg = null;
+        $('photoName').textContent = 'Добавить фото';
+        $('photoInput').value = '';
+        $('photoThumb').removeAttribute('src');
+        $('photoThumb').classList.add('hidden');
+        $('photoPlus').classList.remove('hidden');
+        $('clearPhotoBtn').classList.add('hidden');
+        $('photoAdjust').classList.add('hidden');
+        scheduleRender();
+      }
+
+      // Bindings
+      const bindSwitch = (id, onChange) => {
+        const el = $(id);
+        el.addEventListener('click', () => {
+          const next = el.getAttribute('aria-checked') !== 'true';
+          el.setAttribute('aria-checked', String(next));
+          onChange(next);
+        });
+      };
+
+      bindSwitch('showRubric', (v) => { state.showRubric = v; scheduleRender(); });
+      bindSwitch('showBug', (v) => { state.showBug = v; scheduleRender(); });
+      bindSwitch('showSubtitle', (v) => {
+        state.showSubtitle = v;
+        $('subtitleWrap').classList.toggle('hidden', !v);
+        scheduleRender();
+      });
+
+      const quoteEl = $('quoteInput');
+      const quoteCountEl = $('quoteCount');
+      const supportsFieldSizing = typeof CSS !== 'undefined' && CSS.supports?.('field-sizing', 'content');
+
+      function syncQuoteField() {
+        quoteCountEl.textContent = `${quoteEl.value.length} / ${MAX_QUOTE_LEN}`;
+        if (!supportsFieldSizing) {
+          quoteEl.style.height = 'auto';
+          quoteEl.style.height = `${Math.min(340, Math.max(112, quoteEl.scrollHeight + 2))}px`;
+        }
+      }
+      syncQuoteField();
+
+      quoteEl.addEventListener('input', () => {
+        state.quote = quoteEl.value;
+        syncQuoteField();
+        scheduleRender();
+      });
+
+      $('authorInput').addEventListener('input', (e) => { state.author = e.target.value; scheduleRender(); });
+      $('rubricInput').addEventListener('input', (e) => { state.rubric = e.target.value; scheduleRender(); });
+      $('subtitleInput').addEventListener('input', (e) => { state.subtitle = e.target.value; scheduleRender(); });
+
+      const bindRange = (id, key, valId) => {
+        $(id).addEventListener('input', (e) => {
+          state[key] = Number(e.target.value);
+          $(valId).textContent = `${state[key]}%`;
+          scheduleRender();
+        });
+      };
+      bindRange('photoX', 'photoX', 'photoXVal');
+      bindRange('photoY', 'photoY', 'photoYVal');
+      bindRange('photoZoom', 'photoZoom', 'photoZoomVal');
+
+      $('photoInput').addEventListener('change', (e) => { if (e.target.files?.[0]) setPhotoFile(e.target.files[0]); });
+      $('clearPhotoBtn').addEventListener('click', clearPhoto);
+
+      const dropzone = $('photoDrop');
+      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        if (e.dataTransfer.files?.[0]) setPhotoFile(e.dataTransfer.files[0]);
+      });
+
+      window.addEventListener('paste', (e) => {
+        for (const item of e.clipboardData?.items || []) {
+          if (item.type.startsWith('image/')) {
+            const file = item.getAsFile();
+            if (file) { setPhotoFile(file); break; }
+          }
+        }
+      });
+
+      $('exportFormat').addEventListener('change', (e) => { state.exportFormat = e.target.value; scheduleRender(); });
+      $('exportScale').addEventListener('change', (e) => { state.exportScale = Number(e.target.value); });
+      $('downloadBtn').addEventListener('click', downloadPng);
+      $('copyBtn').addEventListener('click', copyPng);
+
+      const syncThemeIcon = () => {
+        const isDark = (document.documentElement.dataset.theme || 'dark') === 'dark';
+        $('iconMoon').classList.toggle('hidden', !isDark);
+        $('iconSun').classList.toggle('hidden', isDark);
+      };
+      syncThemeIcon();
+
+      $('themeBtn').addEventListener('click', () => {
+        const next = (document.documentElement.dataset.theme || 'dark') === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('tn-quote:theme', next); } catch {}
+        syncThemeIcon();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          downloadPng();
+        }
+      });
+
+      const loadEmbedded = (src, onLoad) => {
+        if (!src) return;
+        const img = new Image();
+        img.onload = () => onLoad(img);
+        img.src = src;
+      };
+      loadEmbedded(window.TN_DEFAULT_BG, (img) => { defaultBgImg = img; scheduleRender(true); });
+      loadEmbedded(window.TN_SCREENBUG, (img) => { screenbugImg = img; scheduleRender(); });
+
+      scheduleRender(true);
+      document.fonts?.ready.then(() => scheduleRender());
+    })();
+  </script>
+</body>
+</html>
